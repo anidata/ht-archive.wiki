@@ -27,7 +27,7 @@ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTGRE
     ```
     CREATE ROLE dbadmin WITH SUPERUSER LOGIN PASSWORD <your password here>;
     ```
-    Create a database called `crawler`, exit psql and run the following command:
+    Create a database called `crawler`, exit psql and run the following command. Enter your password when prompted and the query will load the data into the `crawler` database. Be patient - the query can take 15 minutes or so to run.
     ```
     $ psql --host=localhost --dbname=crawler --username=dbadmin -f <path/to/.sql/file>
     ```
