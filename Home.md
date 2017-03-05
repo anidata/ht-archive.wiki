@@ -22,6 +22,7 @@ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTGRE
     ```
 
 3. Load the SQL into PostgreSQL
+
     a. If you are using a local installation of PostgreSQL, log into your postgres server as root and create a new superuser named `dbadmin` with login permissions. Make sure to keep track of the password you create for the user.
     ```
     CREATE ROLE dbadmin WITH SUPERUSER LOGIN PASSWORD <your password here>;
