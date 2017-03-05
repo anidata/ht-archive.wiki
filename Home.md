@@ -22,11 +22,15 @@ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTGRE
     ```
 
 3. Load the SQL into PostgreSQL
-    a. If you are using a local installation of PostgreSQL do:
+    a. If you are using a local installation of PostgreSQL, log into your postgres server as root and create a new superuser named `dbadmin` with login permissions. Make sure to keep track of the password you create for the user.
     ```
-    psql --username dbadmin -c "CREATE DATABASE crawler"
-    psql --username dbadmin -f /some/folder/crawler.sql
+    CREATE ROLE dbadmin WITH SUPERUSER LOGIN PASSWORD <your password here>;
     ```
+    Create a database called `crawler`, exit psql and run the following command:
+    ```
+    $ psql --host=localhost --dbname=crawler --username=dbadmin -f <path/to/.sql/file>
+    ```
+
     b. If you are using a Docker installation of PostgreSQL do:
     ```
     sudo docker exec postgres psql --username dbadmin -c "CREATE DATABASE crawler" sandbox
