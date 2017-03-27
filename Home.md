@@ -42,7 +42,7 @@ $ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTG
     ````
 
 ## Command line installation instructions
-Follow these steps if you already have a PostgreSQL server running locally would rather not use Docker.  
+Follow these steps if you already have a PostgreSQL server running locally and would rather not use Docker.  
 
 1. Download the PostgreSQL backup from one of the following places:
     * https://drive.google.com/open?id=0B0yTlb-C_V2ZN0tNUFIzNGh1T00
