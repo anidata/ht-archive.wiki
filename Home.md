@@ -53,12 +53,14 @@ Follow these steps if you already have a PostgreSQL server running locally and w
     $ tar xzf /the_folder_with_backup/crawler_er.tar.gz
     ```
 3. Set up your local database
-    a. Log into your postgres server as root and create a new superuser named `dbadmin` with login permissions.
+    
+    Log into your postgres server as root and create a new superuser named `dbadmin` with login permissions.
     ```
     postgres> CREATE ROLE dbadmin WITH SUPERUSER LOGIN PASSWORD 1234;
     ```
 
 4. Load the SQL into PostgreSQL
+    
     Create a database called `crawler`, exit psql and run the following command. _Be patient_ - the query can take 15 minutes or so to run.
     ```
     $ psql --host=localhost --dbname=crawler --username=dbadmin -f <path/to/.sql/file>
