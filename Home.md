@@ -6,7 +6,7 @@ This guide will walk you through the process of setting up a local PostgreSQL se
 
 _Scroll down for command line installation instructions._
 
-### Docker installation instructions
+## Docker installation instructions
 
 If you decide to use Docker (install by selecting your OS on this page, https://www.docker.com/products/overview), start PostgreSQL with the following command on the command line after replacing `/some/folder` with a folder on your computer that is easily accessible:
 
