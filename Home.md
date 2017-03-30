@@ -8,12 +8,12 @@ _Scroll down for command line installation instructions._
 
 ## Docker installation instructions
 
-If you decide to use Docker (install by selecting your OS on this page, https://www.docker.com/products/overview), start PostgreSQL with the following command on the command line after replacing `/some/folder` with a folder on your computer that is easily accessible:
+If you decide to use Docker (install by selecting your OS on this page, https://www.docker.com/products/overview), start PostgreSQL with the following command on the command line after replacing `/SOME_FOLDER` with a folder on your computer that is easily accessible:
 
 1. Run the PostgreSQL server
 ```
 $ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTGRES_DB=sandbox \ 
--v /some/folder:/var/lib/postgresql/data -p 5432:5432 --name postgres postgres
+-v /SOME_FOLDER:/var/lib/postgresql/data -p 5432:5432 --name postgres postgres
 ```
 
 2. Download the PostgreSQL backup from one of the following places:
@@ -22,20 +22,25 @@ $ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTG
 
 3. Extract the SQL file from the downloaded `crawler_er.tar.gz`, using the following command on the command line or an archive tool:
     ```
-    $ tar xzf /the_folder_with_backup/crawler_er.tar.gz
+    $ tar xzf /THE_FOLDER_WITH_DOWNLOADED_FILE/crawler_er.tar.gz
     ```
-
-4. Load the SQL into PostgreSQL
+4. Copy the the `crawler.sql` file that was extracted from `crawler_er.tar.gz` to `/SOME_FOLDER`
+    ```
+    $ cp /THE_FOLDER_WITH_DOWNLOADED_FILE/crawler.sql /SOME_FOLDER
+    ```
+5. Load the SQL into PostgreSQL
     ```
     $ sudo docker exec postgres psql --username dbadmin -c "CREATE DATABASE crawler" sandbox
     $ sudo docker exec postgres psql --username dbadmin -f /var/lib/postgresql/data/crawler.sql crawler
     ```
 
-5. Start the web application
+6. Start the web application
+
     a. Start the application with
     ```
     $ sudo docker run -d -p 8080:8080 --link postgres:postgres --name ht-archive bmenn/ht-archive --db crawler --usr dbadmin --pwd 1234 --host postgres
     ```
+
     b. If you have made some changes and want to see the updated application run
     ```
     $ node app.js --db crawler --usr dbadmin --pwd 1234 --host REPLACE_ME_WITH_DOCKER_OR_POSTGRES_IP
