@@ -8,33 +8,35 @@ _Scroll down for command line installation instructions._
 
 ## Docker installation instructions
 
-If you decide to use Docker (install by selecting your OS on this page, https://www.docker.com/products/overview), start PostgreSQL with the following command on the command line after replacing `/SOME_FOLDER` with a folder on your computer that is easily accessible:
+**Suggested Method:** If you decide to use Docker (install by selecting your OS on this page, https://www.docker.com/products/overview), start PostgreSQL with the following command on the command line after replacing `/SOME_FOLDER` with a folder on your computer that is easily accessible:
+
+1. If you haven't already installed Docker, follow the directions on the Docker website: https://www.docker.com/products/overview.  Using macports or brew is not suggested.
 
 1. Run the PostgreSQL server
-```
-$ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTGRES_DB=sandbox \ 
--v /SOME_FOLDER:/var/lib/postgresql/data -p 5432:5432 --name postgres postgres
-```
+  ```
+  $ sudo docker run -d -e POSTGRES_PASSWORD=1234 -e POSTGRES_USER=dbadmin -e POSTGRES_DB=sandbox \ 
+  -v /SOME_FOLDER:/var/lib/postgresql/data -p 5432:5432 --name postgres postgres
+  ```
 
-2. Download the PostgreSQL backup from one of the following places:
+1. Download the PostgreSQL backup from one of the following places:
     * https://drive.google.com/open?id=0B0yTlb-C_V2ZN0tNUFIzNGh1T00
     * https://s3.amazonaws.com/anidata-ht/crawler_er.tar.gz
 
-3. Extract the SQL file from the downloaded `crawler_er.tar.gz`, using the following command on the command line or an archive tool:
+1. Extract the SQL file from the downloaded `crawler_er.tar.gz`, using the following command on the command line or an archive tool:
     ```
     $ tar xzf /THE_FOLDER_WITH_DOWNLOADED_FILE/crawler_er.tar.gz
     ```
-4. Copy the the `crawler.sql` file that was extracted from `crawler_er.tar.gz` to `/SOME_FOLDER`
+1. Copy the the `crawler.sql` file that was extracted from `crawler_er.tar.gz` to `/SOME_FOLDER`
     ```
     $ cp /THE_FOLDER_WITH_DOWNLOADED_FILE/crawler.sql /SOME_FOLDER
     ```
-5. Load the SQL into PostgreSQL
+1. Load the SQL into PostgreSQL
     ```
     $ sudo docker exec postgres psql --username dbadmin -c "CREATE DATABASE crawler" sandbox
     $ sudo docker exec postgres psql --username dbadmin -f /var/lib/postgresql/data/crawler.sql crawler
     ```
 
-6. Start the web application
+1. Start the web application
 
     a. Start the application with
     ```
