@@ -1,0 +1,80 @@
+digraph G {
+  compound=true
+  splines=true
+  nodesep=1
+  color=none
+  bgcolor=transparent
+
+  subgraph cluster0 {
+    style=filled
+    color=none
+    fillcolor=slategrey
+
+    label="Web Crawler"
+    palantiri[label="palantiri", color=none]
+  }
+
+  subgraph cluster1 {
+    labeljust="r"
+    background=lightgrey
+    style=filled
+    color=none
+    fillcolor=orange
+    nodesep=2
+    label="Database"
+    node[shape=rectangle, color=khaki, style=filled]
+
+    page[label="page"]
+    backpagepost[label="backpagepost"]
+    backpageemail[label="backpageemail"]
+    backpagephone[label="backpagephone"]
+    backpagesite[label="backpagesite"]
+    backpagecontent[label="backpagecontent"]
+  }
+
+  subgraph cluster2 {
+    label="ETL"
+    style=filled
+    color=none
+    fillcolor=blue
+
+    etl[label="ht-etl", color=none]
+  }
+
+  subgraph cluster3 {
+    label="REST API"
+    style=filled
+    color=none
+    fillcolor=palegreen
+    node[style=filled, color=none]
+    flask[label="Flask App", nodesep=4]
+  }
+
+  subgraph cluster4 {
+    label="UI"
+    style=filled
+    color=none
+    fillcolor=lightblue
+    node[style=filled, color=none]
+    angular[label="Angular Frontend"]
+  }
+
+  pageflask[style=invis]
+  flaskangular[style=invis]
+
+  palantiri -> page[ltail=cluster0]
+  page -> etl[lhead=cluster2]
+  etl -> backpagepost[ltail=cluster2]
+  etl -> backpageemail[ltail=cluster2]
+  etl -> backpagephone[ltail=cluster2]
+  etl -> backpagesite[ltail=cluster2]
+  etl -> backpagecontent[ltail=cluster2]
+  backpagecontent -> flask[ltail=cluster1, lhead=cluster3, K=5]
+  flask -> angular[ltail=cluster3, lhead=cluster4, K=5]
+
+  // Spacing
+  page -> pageflask[style=invis]
+  pageflask -> flask[style=invis]
+  flask -> flaskangular[style=invis]
+  flaskangular -> angular[style=invis]
+}
